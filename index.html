@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PremiumBank ATM Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="atm-container">
+        <!-- ATM Screen Area -->
+        <div class="atm-screen-bezel">
+            <div id="atm-screen" class="atm-screen">
+                <div class="screen-header">
+                    <span class="bank-logo">Italian Bank</span>
+                    <span id="screen-time">10:48 AM</span>
+                </div>
+                
+                <div id="screen-content" class="screen-content">
+                    <h1 class="welcome-text">Welcome</h1>
+                    <p class="subtitle">Please insert your card to begin.</p>
+                </div>
+                
+                <div id="screen-actions" class="screen-actions">
+                    <!-- Dynamic action buttons will go here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Hardware Components Area -->
+        <div class="atm-hardware">
+            <!-- Left Side: Slots -->
+            <div class="hardware-slots">
+                <div class="slot-container">
+                    <div class="slot-label">Card Reader</div>
+                    <div id="card-slot" class="slot card-slot">
+                        <div class="slot-light" id="card-light"></div>
+                    </div>
+                    <button class="hardware-btn" id="btn-insert-card">Insert Card</button>
+                    <button class="hardware-btn hidden" id="btn-take-card">Take Card</button>
+                </div>
+
+                <div class="slot-container">
+                    <div class="slot-label">Receipt Printer</div>
+                    <div id="receipt-slot" class="slot receipt-slot"></div>
+                    <div id="printed-receipt" class="printed-receipt hidden">Receipt</div>
+                    <button class="hardware-btn hidden" id="btn-take-receipt">Take Receipt</button>
+                </div>
+
+                <div class="slot-container">
+                    <div class="slot-label">Cash Dispenser / Deposit</div>
+                    <div id="cash-slot" class="slot cash-slot"></div>
+                    <button class="hardware-btn hidden" id="btn-take-cash">Take Cash</button>
+                </div>
+                
+                <!-- Hidden trigger for technician panel -->
+                <button id="technician-trigger" class="tech-trigger" title="Technician Access (Double Click)"></button>
+            </div>
+
+            <!-- Right Side: Keypad -->
+            <div class="keypad-container">
+                <div class="keypad">
+                    <button class="key-num">1</button>
+                    <button class="key-num">2</button>
+                    <button class="key-num">3</button>
+                    <button class="key-acc btn-cancel">CANCEL</button>
+                    
+                    <button class="key-num">4</button>
+                    <button class="key-num">5</button>
+                    <button class="key-num">6</button>
+                    <button class="key-acc btn-clear">CLEAR</button>
+                    
+                    <button class="key-num">7</button>
+                    <button class="key-num">8</button>
+                    <button class="key-num">9</button>
+                    <button class="key-acc btn-enter">ENTER</button>
+                    
+                    <button class="key-num key-blank"></button>
+                    <button class="key-num">0</button>
+                    <button class="key-num key-blank"></button>
+                    <button class="key-acc btn-empty"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technician Panel Overlay -->
+    <div id="technician-panel" class="technician-panel hidden">
+        <div class="tech-panel-content glass-panel">
+            <div class="tech-header">
+                <h2>Technician Diagnostics Panel</h2>
+                <button id="tech-close" class="close-btn">&times;</button>
+            </div>
+            
+            <div class="tech-stats">
+                <div class="stat-card">
+                    <div class="stat-label">ATM Status</div>
+                    <div id="tech-atm-status" class="stat-value status-online">Online</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Cash Available</div>
+                    <div id="tech-cash-level" class="stat-value">₹50,000</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">System Faults</div>
+                    <div id="tech-faults" class="stat-value">None</div>
+                </div>
+            </div>
+            
+            <div class="tech-actions">
+                <button id="tech-refill-cash" class="tech-btn primary">Refill Cash</button>
+                <button id="tech-repair" class="tech-btn warning">Run Diagnostics & Repair</button>
+                <button id="tech-restart" class="tech-btn danger">Force Restart System</button>
+                <button id="tech-toggle-service" class="tech-btn">Put Out of Service</button>
+            </div>
+            
+            <div class="system-logs">
+                <h3>System Transaction Logs</h3>
+                <div id="system-log-content" class="log-window">
+                    <div>[SYSTEM] ATM Initialized successfully</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
